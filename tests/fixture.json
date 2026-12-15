@@ -1,0 +1,26 @@
+{
+  "sampleKind": "file",
+  "sampleFile": "sample.jpg",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/ocr": {
+      "text": "영수증\n합계 12,300원",
+      "cost": 12
+    }
+  },
+  "expect": {
+    "글자 수": 14
+  },
+  "expectedRows": [
+    {
+      "입력값": "sample.jpg",
+      "글자 수": 14,
+      "인식 내용": "영수증 합계 12,300원",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/ocr"
+  ],
+  "expectedFirstParams": {}
+}

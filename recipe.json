@@ -1,0 +1,51 @@
+{
+  "id": "apick-scan-ocr-index",
+  "bin": "scan-ocr-index",
+  "title": "스캔 문서 텍스트 색인",
+  "description": "스캔 이미지·PDF 폴더의 글자를 인식해 파일별 텍스트 색인을 만듭니다.",
+  "usage": "<이미지 파일 또는 폴더...>",
+  "input": {
+    "type": "file",
+    "normalize": "none"
+  },
+  "options": [
+    {
+      "name": "doc-type",
+      "help": "문서 종류 힌트"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/ocr",
+      "params": {
+        "doc_type": "{opt.doc-type}"
+      },
+      "files": {
+        "image": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "글자 수",
+      "path": [
+        "text",
+        "result.full_text",
+        "result.text",
+        "fullText"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "인식 내용",
+      "path": [
+        "text",
+        "result.full_text",
+        "result.text",
+        "fullText"
+      ],
+      "fmt": "cut:100"
+    }
+  ]
+}
